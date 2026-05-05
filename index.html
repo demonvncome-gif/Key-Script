@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VN PROTOCOL | NEURAL ACCESS</title>
+    <style>
+        :root { --neon-green: #00ff00; --dark-bg: #050505; --alert-red: #ff0033; }
+        
+        body {
+            background-color: var(--dark-bg);
+            color: var(--neon-green);
+            font-family: 'Courier New', Courier, monospace;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; margin: 0; overflow: hidden; text-transform: uppercase;
+        }
+
+        .reactor-container {
+            border: 2px solid var(--neon-green);
+            padding: 40px; text-align: center;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+            background: rgba(0, 10, 0, 0.95);
+            max-width: 500px; width: 90%;
+            border-radius: 5px;
+        }
+
+        @keyframes rotateLogo {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .logo-circle {
+            width: 200px; height: 200px;
+            border-radius: 50%;
+            border: 4px double var(--neon-green);
+            margin: 0 auto 25px;
+            overflow: hidden;
+            box-shadow: 0 0 25px var(--neon-green);
+            animation: rotateLogo 12s linear infinite;
+            background-color: #111;
+            /* تم تحديث الرابط ليكون مباشراً من GitHub */
+            background-image: url('https://raw.githubusercontent.com/demonvncome-gif/Dr-VN.lua/main/1777840031501.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        h2 { letter-spacing: 5px; font-size: 1.2rem; margin-bottom: 20px; }
+
+        .timer { 
+            font-size: 4rem; font-weight: 900; margin: 15px 0; 
+            color: #fff; text-shadow: 0 0 20px var(--neon-green);
+        }
+
+        input {
+            background: transparent; border: 1px solid var(--neon-green);
+            color: #fff; padding: 15px; text-align: center;
+            width: 85%; font-size: 1.2rem; margin-bottom: 20px; outline: none;
+        }
+
+        button {
+            background: var(--neon-green); color: #000; border: none;
+            padding: 15px 30px; cursor: pointer; font-weight: bold;
+            font-size: 1.1rem; transition: all 0.4s ease; letter-spacing: 2px;
+        }
+
+        button:hover { background: #fff; box-shadow: 0 0 20px #fff; transform: scale(1.05); }
+
+        #key-box { 
+            display: none; border: 2px dashed #fff; 
+            padding: 20px; margin-top: 25px; 
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .key-text { 
+            color: #fff; font-size: 1.6rem; display: block; 
+            margin: 10px 0; background: rgba(0, 255, 0, 0.2); padding: 5px;
+        }
+    </style>
+</head>
+<body onload="generateMath()">
+
+<div class="reactor-container">
+    <div class="logo-circle"></div>
+    <h2>NERV AGENTS DIVISION</h2>
+    <hr style="border: 0.5px solid var(--neon-green); margin: 20px 0;">
+    
+    <div id="math-zone">
+        <p>DECODE ACCESS CHALLENGE:</p>
+        <p id="math-question" style="color: #fff; font-size: 1.5rem; letter-spacing: 3px;"></p>
+        <input type="number" id="user-ans" placeholder="ENTER RESULT...">
+        <br>
+        <button onclick="verify()">INITIALIZE CORE</button>
+    </div>
+
+    <div id="loading-zone" style="display:none;">
+        <p>EXTRACTING RANDOM KEY FROM VAULT...</p>
+        <div class="timer" id="count">30</div>
+    </div>
+
+    <div id="key-box">
+        ACCESS GRANTED:<br>
+        <span class="key-text" id="final-key">BYPASSING...</span>
+        <p style="font-size: 0.7rem; color: var(--alert-red);">VALIDITY: 48 HOURS ONLY</p>
+    </div>
+</div>
+
+<script>
+    let correctAnswer;
+
+    function generateMath() {
+        const n1 = Math.floor(Math.random() * 20) + 10;
+        const n2 = Math.floor(Math.random() * 10) + 5;
+        const ops = ['+', '-', '*'];
+        const op = ops[Math.floor(Math.random() * ops.length)];
+        
+        if(op === '+') correctAnswer = n1 + n2;
+        else if(op === '-') correctAnswer = n1 - n2;
+        else correctAnswer = n1 * n2;
+
+        const opSymbol = op === '*' ? '×' : op;
+        document.getElementById('math-question').innerText = `${n1} ${opSymbol} ${n2} = ?`;
+    }
+
+    const keys = [
+        "VN_DEMON_X1_99", "VN_CORE_R2_22", "VN_NERV_A3_44", "VN_VAULT_B4_55",
+        "VN_TOXIC_C5_66", "VN_GHOST_D6_77", "VN_BLAST_E7_88", "VN_DARK_F8_11",
+        "VN_REBEL_G9_00", "VN_SHADOW_K1_12", "VN_ALPHA_L2_23", "VN_OMEGA_M3_34",
+        "VN_STRIKE_N4_45", "VN_CYBER_P5_56", "VN_PHANTOM_Q6_67", "VN_VORTEX_R7_78",
+        "VN_TITAN_S8_89", "VN_MATRIX_T9_90", "VN_ZENITH_U1_01", "VN_DOCTOR_PRO_VN"
+    ];
+
+    function verify() {
+        let val = document.getElementById('user-ans').value;
+        if(parseInt(val) === correctAnswer) {
+            document.getElementById('math-zone').style.display = 'none';
+            document.getElementById('loading-zone').style.display = 'block';
+            let time = 30;
+            let interval = setInterval(() => {
+                time--;
+                document.getElementById('count').innerText = time;
+                if(time <= 0) {
+                    clearInterval(interval);
+                    const randomKey = keys[Math.floor(Math.random() * keys.length)];
+                    document.getElementById('final-key').innerText = randomKey;
+                    document.getElementById('loading-zone').style.display = 'none';
+                    document.getElementById('key-box').style.display = 'block';
+                }
+            }, 1000);
+        } else {
+            alert("ACCESS DENIED: INCORRECT DATA.");
+            generateMath();
+        }
+    }
+</script>
+
+</body>
+</html>
